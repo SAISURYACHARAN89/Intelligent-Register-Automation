@@ -1,0 +1,27 @@
+{
+  "name": "intelligent-registration-cypress-tests",
+  "version": "1.0.0",
+  "description": "Cypress automation tests for Intelligent Registration System",
+  "main": "index.js",
+  "scripts": {
+    "start-server": "npx http-server ../../ -p 8080 -c-1 --silent",
+    "cy:open": "start-server-and-test start-server http://localhost:8080 'cypress open'",
+    "cy:run": "start-server-and-test start-server http://localhost:8080 'cypress run'",
+    "cy:run:chrome": "start-server-and-test start-server http://localhost:8080 'cypress run --browser chrome'",
+    "cy:run:headed": "start-server-and-test start-server http://localhost:8080 'cypress run --headed'",
+    "test": "npm run cy:run"
+  },
+  "keywords": [
+    "cypress",
+    "automation",
+    "testing",
+    "registration",
+    "form-validation"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^13.6.2",
+    "start-server-and-test": "^2.1.3"
+  }
+}

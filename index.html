@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intelligent Registration System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Error Summary Banner -->
+      <div id="errorBanner" class="error-banner hidden">
+        <strong>⚠️ Please correct the following errors:</strong>
+        <ul id="errorList"></ul>
+      </div>
+
+      <!-- Success Banner -->
+      <div id="successBanner" class="success-banner hidden">
+        <strong>✅ Registration Successful!</strong>
+        <p>Your profile has been submitted successfully.</p>
+      </div>
+
+      <div class="form-wrapper">
+        <h1>Intelligent Registration System</h1>
+        <p class="subtitle">Please fill in all required fields to register</p>
+
+        <form id="registrationForm" novalidate>
+          <!-- Personal Information Section -->
+          <div class="section-header">Personal Information</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName"
+                >First Name <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                aria-label="First Name"
+                aria-required="true"
+                placeholder="Enter your first name"
+              />
+              <span class="error-message" id="firstName-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName"
+                >Last Name <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                aria-label="Last Name"
+                aria-required="true"
+                placeholder="Enter your last name"
+              />
+              <span class="error-message" id="lastName-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email <span class="required">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                aria-label="Email"
+                aria-required="true"
+                placeholder="example@domain.com"
+              />
+              <span class="error-message" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone"
+                >Phone Number <span class="required">*</span></label
+              >
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                aria-label="Phone Number"
+                aria-required="true"
+                placeholder="+91 1234567890"
+              />
+              <span class="error-message" id="phone-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="age">Age</label>
+              <input
+                type="number"
+                id="age"
+                name="age"
+                aria-label="Age"
+                placeholder="18"
+                min="1"
+                max="120"
+              />
+              <span class="error-message" id="age-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label>Gender <span class="required">*</span></label>
+              <div class="gender-group">
+                <label class="checkbox-label">
+                  <input
+                    type="checkbox"
+                    name="gender"
+                    value="male"
+                    id="genderMale"
+                  />
+                  <span>Male</span>
+                </label>
+                <label class="checkbox-label">
+                  <input
+                    type="checkbox"
+                    name="gender"
+                    value="female"
+                    id="genderFemale"
+                  />
+                  <span>Female</span>
+                </label>
+                <label class="checkbox-label">
+                  <input
+                    type="checkbox"
+                    name="gender"
+                    value="other"
+                    id="genderOther"
+                  />
+                  <span>Other</span>
+                </label>
+              </div>
+              <span class="error-message" id="gender-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address</label>
+            <textarea
+              id="address"
+              name="address"
+              rows="3"
+              aria-label="Address"
+              placeholder="Enter your complete address"
+            ></textarea>
+            <span class="error-message" id="address-error"></span>
+          </div>
+
+          <!-- Location Section -->
+          <div class="section-header">Location Details</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="country"
+                >Country <span class="required">*</span></label
+              >
+              <select
+                id="country"
+                name="country"
+                aria-label="Country"
+                aria-required="true"
+              >
+                <option value="">Select Country</option>
+                <option value="india">India</option>
+                <option value="usa">USA</option>
+                <option value="uk">UK</option>
+              </select>
+              <span class="error-message" id="country-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="state">State <span class="required">*</span></label>
+              <select
+                id="state"
+                name="state"
+                aria-label="State"
+                aria-required="true"
+                disabled
+              >
+                <option value="">Select Country First</option>
+              </select>
+              <span class="error-message" id="state-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="city">City <span class="required">*</span></label>
+            <select
+              id="city"
+              name="city"
+              aria-label="City"
+              aria-required="true"
+              disabled
+            >
+              <option value="">Select State First</option>
+            </select>
+            <span class="error-message" id="city-error"></span>
+          </div>
+
+          <!-- Security Section -->
+          <div class="section-header">Security</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="password"
+                >Password <span class="required">*</span></label
+              >
+              <input
+                type="password"
+                id="password"
+                name="password"
+                aria-label="Password"
+                aria-required="true"
+                placeholder="Enter secure password"
+              />
+              <div class="password-strength">
+                <div class="strength-bar">
+                  <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <span class="strength-text" id="strengthText"
+                  >Password strength</span
+                >
+              </div>
+              <span class="error-message" id="password-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword"
+                >Confirm Password <span class="required">*</span></label
+              >
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                aria-label="Confirm Password"
+                aria-required="true"
+                placeholder="Re-enter password"
+              />
+              <span class="error-message" id="confirmPassword-error"></span>
+            </div>
+          </div>
+
+          <!-- Terms and Conditions -->
+          <div class="form-group">
+            <label class="checkbox-label terms-label">
+              <input
+                type="checkbox"
+                id="terms"
+                name="terms"
+                aria-label="Terms and Conditions"
+                aria-required="true"
+              />
+              <span
+                >I agree to the
+                <a href="#" target="_blank">Terms & Conditions</a>
+                <span class="required">*</span></span
+              >
+            </label>
+            <span class="error-message" id="terms-error"></span>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="submit-btn" disabled>
+              Register Now
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <footer class="footer">
+        <p>&copy; 2026 Intelligent Registration System. All rights reserved.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
